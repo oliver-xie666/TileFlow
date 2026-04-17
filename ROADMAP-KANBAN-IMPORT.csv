@@ -1,0 +1,55 @@
+id,title,milestone,priority,owner,module,status,risk,depends_on,deliverable,acceptance_criteria
+1,定义 TileFlow Alpha 范围与非目标,M1,P0,solo,Architecture,Backlog,Medium,,范围文档,文档明确 P0/P1/P2 与非目标
+2,完成系统架构文档 v0.1,M1,P0,solo,Architecture,Backlog,Low,1,架构文档,文档覆盖五层架构与核心模块
+3,完成模块级架构图与 Mermaid 图,M1,P0,solo,Architecture,Backlog,Low,2,架构图,可用于汇报与任务拆解
+4,冻结技术栈与核心语言选择,M1,P0,solo,Technology,Backlog,Medium,2,技术选型文档,明确 Rust/QML/C++/Java/Kotlin 的职责
+5,建立仓库结构与基础工程模板,M1,P0,solo,Foundation,Backlog,Medium,1;4,目录结构与占位文件,仓库具备 shell/services/engines/bridge/runtime/platform 等结构
+6,创建 Home Shell 基础框架,M2,P0,solo,Shell,Backlog,Medium,5,Home Shell 容器,可渲染首页主容器
+7,实现首页网格容器,M2,P0,solo,Shell,Backlog,Medium,6,首页网格,支持磁贴基础布局
+8,实现磁贴固定/移除能力,M2,P0,solo,Tile,Backlog,Medium,7,固定/移除交互,可将 app 或系统卡片加入/移除首页
+9,实现磁贴拖拽与重排,M2,P0,solo,Tile,Backlog,High,7,拖拽重排,用户可调整磁贴顺序且状态持久化
+10,实现 App Grid 基础版,M2,P0,solo,Shell,Backlog,Medium,6,App Grid,可展示应用列表
+11,实现首页搜索入口占位,M2,P1,solo,Shell,Backlog,Low,10,搜索入口,首页具有统一搜索入口占位
+12,实现 Tile Layout Engine,M2,P0,solo,Engine,Backlog,High,5,布局引擎,支持基础尺寸和排版逻辑
+13,支持小中大尺寸磁贴,M2,P0,solo,Tile,Backlog,Medium,12,多尺寸支持,S/M/L 磁贴可正常渲染
+14,实现静态磁贴模板：天气,M2,P1,solo,Tile,Backlog,Low,13,天气磁贴,首页可展示天气占位卡片
+15,实现静态磁贴模板：日历,M2,P1,solo,Tile,Backlog,Low,13,日历磁贴,首页可展示日历占位卡片
+16,实现静态磁贴模板：音乐,M2,P1,solo,Tile,Backlog,Low,13,音乐磁贴,首页可展示音乐占位卡片
+17,实现静态磁贴模板：通知摘要,M2,P1,solo,Tile,Backlog,Low,13,通知摘要磁贴,首页可展示通知摘要占位卡片
+18,定义统一动画规范,M3,P0,solo,Motion,Backlog,Medium,4,动效规范,明确时长曲线与关键过渡规则
+19,实现磁贴点击动画,M3,P0,solo,Motion,Backlog,Medium,18;13,点击动画,磁贴点击有统一缩放反馈
+20,实现 App 启动转场,M3,P0,solo,Motion,Backlog,High,18;27,启动转场,从首页过渡到 app 具有统一动画
+21,实现返回首页动画,M3,P0,solo,Motion,Backlog,Medium,20,返回动画,Android app 退出后平滑回到首页
+22,实现页面切换过渡,M3,P1,solo,Motion,Backlog,Low,18,页面过渡,系统页面切换有统一风格
+23,建立动效性能基准,M3,P1,solo,Performance,Backlog,Medium,19;20,性能基线,可测量关键动效的帧率与延迟
+24,读取 Android App 列表,M3,P0,solo,Bridge,Backlog,Medium,5,应用列表读取,可拿到包名与基本信息
+25,提取 app icon/label/metadata,M3,P0,solo,Bridge,Backlog,Medium,24,元数据提取,可展示图标和名称
+26,实现 App Launch Bridge 基础版,M3,P0,solo,Bridge,Backlog,High,24;25,启动桥接,可从主系统启动 Android app
+27,支持从 App Grid 启动 Android App,M3,P0,solo,Shell,Backlog,Medium,10;26,App Grid 启动,点击应用列表项可拉起 app
+28,支持将 Android App 固定到首页,M3,P0,solo,Shell,Backlog,Medium,8;25,固定到首页,任意 app 可生成基础 app tile
+29,设计窗口接入方案,M4,P0,solo,Bridge,Backlog,High,26,窗口接入设计,明确 Surface 承载方案
+30,实现基础 Surface Embedding,M4,P0,solo,Bridge,Backlog,High,29,窗口承载,至少 3 个 app 可稳定托管
+31,处理窗口焦点切换,M4,P1,solo,Bridge,Backlog,Medium,30,焦点切换,前后台与输入焦点逻辑正确
+32,处理尺寸变化与旋转,M4,P1,solo,Bridge,Backlog,Medium,30,尺寸/旋转适配,窗口尺寸变化不异常
+33,抓取 Android 通知事件,M4,P0,solo,Bridge,Backlog,Medium,26,通知捕获,可收到 Android 通知事件
+34,建立主系统通知内部模型,M4,P0,solo,Service,Backlog,Medium,33,通知模型,统一通知数据结构
+35,实现 Notification Bridge 基础版,M4,P0,solo,Bridge,Backlog,Medium,33;34,通知桥接,通知可进入主系统通知中心
+36,实现通知中心 UI,M4,P0,solo,Shell,Backlog,Medium,35,通知中心,可展示通知列表
+37,实现磁贴角标/摘要更新,M4,P1,solo,Tile,Backlog,Low,35;17,角标摘要,通知可同步到首页摘要
+38,实现锁屏简化通知样式,M4,P1,solo,Shell,Backlog,Low,35,锁屏通知,锁屏可展示简化通知
+39,实现 Task Switcher 基础版,M5,P1,solo,Shell,Backlog,Medium,30,任务切换器,可展示最近任务并切换
+40,实现 Control Center 基础版,M5,P1,solo,Shell,Backlog,Medium,6,控制中心,支持基础开关和媒体控制入口
+41,实现 Permission Mapping：通知,M5,P1,solo,Bridge,Backlog,Medium,26,通知权限映射,统一权限入口可生效
+42,实现 Permission Mapping：存储,M5,P1,solo,Bridge,Backlog,High,26,存储权限映射,文件访问走主系统策略
+43,实现 Permission Mapping：相机/麦克风,M5,P1,solo,Bridge,Backlog,High,26,相机麦克风权限映射,权限请求不割裂
+44,实现 File Picker Bridge,M5,P1,solo,Bridge,Backlog,Medium,42,文件选择桥,Android app 可通过主系统文件选择器获取文件
+45,实现 Share Bridge,M5,P1,solo,Bridge,Backlog,Medium,26,分享桥,共享动作走主系统面板
+46,实现剪贴板联动,M5,P2,solo,Service,Backlog,Low,5,剪贴板服务,主系统与 Android 子系统可共享剪贴板
+47,完成 Settings 最小版,M6,P0,solo,Shell,Backlog,Medium,40;41;42;43,设置页,具备主题/网络/应用管理/权限/关于系统
+48,设计动态磁贴刷新策略,M6,P1,solo,Tile,Backlog,Medium,17;35,刷新策略,可见区高频不可见区低频
+49,实现动态磁贴模板：天气/日历/音乐/通知摘要,M6,P1,solo,Tile,Backlog,Medium,48,动态磁贴,至少 4 种动态磁贴可运行
+50,做关键动画帧率 profiling,M6,P1,solo,Performance,Backlog,Medium,23;30,性能分析,拿到关键路径性能数据
+51,回归测试核心流程,M6,P0,solo,QA,Backlog,Medium,47;49,回归测试报告,启动/通知/切换/设置等核心路径可运行
+52,适配首台目标设备,M6,P0,solo,Platform,Backlog,High,5,首台设备适配,可在目标设备上运行 Alpha
+53,打包 Alpha 演示镜像,M6,P0,solo,Platform,Backlog,High,52,Alpha 镜像,可用于演示与内部安装
+54,输出 Demo 脚本与已知问题清单,M6,P0,solo,Docs,Backlog,Low,53;51,演示脚本和已知问题,支持对外展示与内部评审

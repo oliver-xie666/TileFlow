@@ -1,0 +1,48 @@
+# Rust
+/target/
+**/target/
+Cargo.lock
+
+# Node / frontend
+/node_modules/
+**/node_modules/
+/dist/
+**/dist/
+/build/
+**/build/
+
+# Qt / QML generated or local IDE state
+*.qmlc
+*.jsc
+*.moc
+*.obj
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+*.user
+*.pro.user
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+
+# Logs
+*.log
+logs/
+
+# Env / local machine
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/

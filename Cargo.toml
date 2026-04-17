@@ -1,0 +1,9 @@
+[workspace]
+members = [
+  "shell/home-shell",
+  "shell/app-grid",
+  "engines/tile-engine",
+  "bridge/app-launch-bridge"
+]
+
+resolver = "2"
